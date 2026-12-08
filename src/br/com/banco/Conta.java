@@ -43,9 +43,15 @@ public class Conta {
         return saldo;
     }
 
-    public String descrever() {
-        return null;
+   public String descrever() {
+        return "Conta " + numero + " - titular: " + titular.getNome()
+                + " - saldo: " + formatar(saldo);
     }
+
+    private String formatar(BigDecimal valor) {
+        return String.format(Locale.forLanguageTag("pt-BR"), "R$ %,.2f", valor);
+    }
+
 
     // Maior que zero e com no máximo duas casas decimais.
     private boolean valorValido(BigDecimal valor) {
