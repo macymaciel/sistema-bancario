@@ -3,7 +3,6 @@ package br.com.banco;
 import java.math.BigDecimal;
 import java.util.Locale;
 
-
 public class Conta {
 
     private int numero;
@@ -16,13 +15,12 @@ public class Conta {
         this.saldo = BigDecimal.ZERO;
     }
 
-
     public int getNumero() {
-        return 0;
+        return numero;
     }
 
     public Cliente getTitular() {
-        return null;
+        return titular;
     }
 
     public boolean depositar(BigDecimal valor) {
@@ -32,8 +30,7 @@ public class Conta {
         saldo = saldo.add(valor);
         return true;
     }
-    
-  
+
     public boolean sacar(BigDecimal valor) {
         if (!valorValido(valor) || valor.compareTo(saldo) > 0) {
             return false;
@@ -46,7 +43,7 @@ public class Conta {
         return saldo;
     }
 
-   public String descrever() {
+    public String descrever() {
         return "Conta " + numero + " - titular: " + titular.getNome()
                 + " - saldo: " + formatar(saldo);
     }
@@ -54,7 +51,6 @@ public class Conta {
     private String formatar(BigDecimal valor) {
         return String.format(Locale.forLanguageTag("pt-BR"), "R$ %,.2f", valor);
     }
-
 
     // Maior que zero e com no máximo duas casas decimais.
     private boolean valorValido(BigDecimal valor) {
