@@ -10,9 +10,12 @@ public class Conta {
     private Cliente titular;
     private BigDecimal saldo;
 
-    public Conta() {
-
+    public Conta(int numero, Cliente titular) {
+        this.numero = numero;
+        this.titular = titular;
+        this.saldo = BigDecimal.ZERO;
     }
+
 
     public int getNumero() {
         return 0;
