@@ -30,14 +30,17 @@ public class Conta {
         return true;
     }
     
-
-    public boolean sacar() {
-
-        return false;
+  
+    public boolean sacar(BigDecimal valor) {
+        if (!valorValido(valor) || valor.compareTo(saldo) > 0) {
+            return false;
+        }
+        saldo = saldo.subtract(valor);
+        return true;
     }
 
     public BigDecimal consultarSaldo() {
-        return BigDecimal.ZERO;
+        return saldo;
     }
 
     public String descrever() {
