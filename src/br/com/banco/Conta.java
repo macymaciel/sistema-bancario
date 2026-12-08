@@ -1,6 +1,8 @@
 package br.com.banco;
 
 import java.math.BigDecimal;
+import java.util.Locale;
+
 
 public class Conta {
 
@@ -20,10 +22,14 @@ public class Conta {
         return null;
     }
 
-    public boolean depositar() {
-        return false;
-
+    public boolean depositar(BigDecimal valor) {
+        if (!valorValido(valor)) {
+            return false;
+        }
+        saldo = saldo.add(valor);
+        return true;
     }
+    
 
     public boolean sacar() {
 
@@ -36,6 +42,13 @@ public class Conta {
 
     public String descrever() {
         return null;
+    }
+
+    // Maior que zero e com no máximo duas casas decimais.
+    private boolean valorValido(BigDecimal valor) {
+        return valor != null
+                && valor.compareTo(BigDecimal.ZERO) > 0
+                && valor.scale() <= 2;
     }
 
 }
