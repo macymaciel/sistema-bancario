@@ -6,23 +6,31 @@ public class Cliente {
     private String nome;
     private String cpf;
 
-    public Cliente() {
-
+    public Cliente(int id, String nome, String cpf) {
+        this.id = id;
+        this.nome = nome;
+        this.cpf = cpf;
     }
 
-    public int getId() {
-        return 0;
+       public int getId() {
+        return id;
     }
 
     public String getNome() {
-        return null;
+        return nome;
     }
 
     public String getCpf() {
-        return null;
+        return cpf;
     }
 
     public String descrever() {
-        return null;
+        return "Cliente " 
+        + id 
+        + " - " 
+        + nome 
+        + " - CPF " 
+        + cpf;
     }
+
 }
