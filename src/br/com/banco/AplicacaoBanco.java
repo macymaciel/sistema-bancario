@@ -156,7 +156,7 @@ public class AplicacaoBanco {
             System.out.println("Origem e destino devem ser contas diferentes.");
             return false;
         }
-        // Saca primeiro: se falhar, nada foi alterado em nenhuma das contas.
+        // Saca primeiro: se falhar, nada foi alterado em nenhuma das contas
         if (!origem.sacar(valor)) {
             System.out.println("Valor inválido ou saldo insuficiente na origem.");
             return false;
