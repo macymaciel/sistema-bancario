@@ -57,7 +57,7 @@ public class AplicacaoBanco {
     private void cadastrarCliente() {
         String nome = lerTexto("Nome: ");
         String cpf = lerTexto("CPF: ");
-        Cliente cliente = new Cliente();
+        Cliente cliente = new Cliente(clientes.size() + 1, nome, cpf);
         clientes.add(cliente);
         System.out.println("Cliente cadastrado: " + cliente.descrever());
     }
@@ -68,7 +68,7 @@ public class AplicacaoBanco {
             System.out.println("Cliente não encontrado.");
             return;
         }
-        Conta conta = new Conta();
+        Conta conta = new Conta(contas.size() + 1, titular);
         contas.add(conta);
         System.out.println("Conta criada: " + conta.descrever());
     }
@@ -97,7 +97,7 @@ public class AplicacaoBanco {
         BigDecimal valor = lerValor("Valor: ");
         if (conta == null) {
             System.out.println("Conta não encontrada.");
-        } else if (conta.depositar()) {
+        } else if (conta.depositar(valor)) {
             System.out.println("Depósito realizado. " + conta.descrever());
         } else {
             System.out.println("Depósito não realizado. Valor inválido.");
@@ -109,7 +109,7 @@ public class AplicacaoBanco {
         BigDecimal valor = lerValor("Valor: ");
         if (conta == null) {
             System.out.println("Conta não encontrada.");
-        } else if (conta.sacar()) {
+        } else if (conta.sacar(valor)) {
             System.out.println("Saque realizado. " + conta.descrever());
         } else {
             System.out.println("Saque não realizado. Valor inválido ou saldo insuficiente.");
@@ -146,7 +146,23 @@ public class AplicacaoBanco {
     }
 
     private boolean transferir(int contaOrigem, int contaDestino, BigDecimal valor) {
-        return false;
+        Conta origem = buscarConta(contaOrigem);
+        Conta destino = buscarConta(contaDestino);
+        if (origem == null || destino == null) {
+            System.out.println("Conta de origem ou de destino não encontrada.");
+            return false;
+        }
+        if (origem == destino) {
+            System.out.println("Origem e destino devem ser contas diferentes.");
+            return false;
+        }
+        // Saca primeiro: se falhar, nada foi alterado em nenhuma das contas.
+        if (!origem.sacar(valor)) {
+            System.out.println("Valor inválido ou saldo insuficiente na origem.");
+            return false;
+        }
+        destino.depositar(valor);
+        return true;
     }
 
     private String lerTexto(String rotulo) {
